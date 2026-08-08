@@ -1,0 +1,15 @@
+/* 浅色主题 —— 技术设计 5.5 配色 */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #f1f3f5;
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --accent: #4f8ef7;
+  --accent-hover: #3b7be0;
+  --border: #e5e7eb;
+  --today-highlight: #eef4ff;
+  --time-indicator: #ef4444;
+  --danger: #ef4444;
+}
