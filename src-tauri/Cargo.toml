@@ -28,6 +28,9 @@ rusqlite = { version = "0.32", features = ["bundled"] }
 thiserror = "2"
 log = "0.4"
 tokio = { version = "1", features = ["rt", "sync", "time"] }
+# 天气功能（可选增强）：ureq 轻量 HTTP 客户端，rustls 避免 OpenSSL 原生依赖
+# gzip：和风响应默认 gzip 压缩，必须开启解压
+ureq = { version = "2", features = ["json", "tls", "gzip"] }
 
 [profile.release]
 panic = "abort"

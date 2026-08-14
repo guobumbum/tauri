@@ -11,3 +11,4 @@ pub mod rrule_engine;
 pub mod settings_service;
 pub mod tag_service;
 pub mod todo_service;
+pub mod weather_service;

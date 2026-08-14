@@ -15,6 +15,10 @@ pub enum AppError {
     Io(String),
     #[error("解析错误: {0}")]
     Parse(String),
+    #[error("网络错误: {0}")]
+    Network(String),
+    #[error("配置错误: {0}")]
+    Config(String),
 }
 
 // 让 Tauri 能把错误序列化到前端（invoke 的 Err 分支）
@@ -42,6 +46,18 @@ impl From<std::io::Error> for AppError {
 impl From<tauri::Error> for AppError {
     fn from(e: tauri::Error) -> Self {
         AppError::Io(e.to_string())
+    }
+}
+
+impl From<ureq::Error> for AppError {
+    fn from(e: ureq::Error) -> Self {
+        AppError::Network(e.to_string())
+    }
+}
+
+impl From<serde_json::Error> for AppError {
+    fn from(e: serde_json::Error) -> Self {
+        AppError::Parse(e.to_string())
     }
 }
 

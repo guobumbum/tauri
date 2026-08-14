@@ -184,6 +184,12 @@ npm audit
 
 **当前目标是 v1.0。** 除非明确要求，不要动 v1.1+ 的功能。加密、同步这些高成本功能一律押后。
 
+### 已确认的例外（突破红线的可选功能）
+
+| 功能 | 状态 | 说明 |
+|------|------|------|
+| 天气预报 | 已接入（用户显式确认） | 违反「零外联网络请求」红线。实现为**可选增强**：用户显式配置 API Key 后才启用，断网优雅降级，绝不阻塞核心日程闭环。数据源和风天气 QWeather，HTTP 由后端发起（避开 webview CORS、key 不进前端），key 存环境变量 `RICHENG_WEATHER_API_KEY`（Windows 经 `setx` 持久化），位置/开关存 settings KV 表。UI 在侧栏左下角，监听 `ui.currentDate` 与日历联动。代码：`services/weather_service.rs` + `components/weather/WeatherWidget.vue`。 |
+
 ---
 
 ## 9. 提交规范

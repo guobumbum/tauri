@@ -9,6 +9,7 @@ pub mod reminder_cmd;
 pub mod settings_cmd;
 pub mod tag_cmd;
 pub mod todo_cmd;
+pub mod weather_cmd;
 
 use std::sync::{MutexGuard};
 

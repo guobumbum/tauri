@@ -7,3 +7,4 @@ pub mod reminder;
 pub mod settings;
 pub mod tag;
 pub mod todo;
+pub mod weather;

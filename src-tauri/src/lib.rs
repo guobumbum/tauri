@@ -31,6 +31,10 @@ pub fn run() {
             let conn = db::init_db(&app_data_dir)?;
             app.manage(db::DbState(Mutex::new(conn)));
 
+            // 天气 API Key 状态：启动时从环境变量播种（setx 持久化的 key 在此生效）
+            let seeded_key = std::env::var(services::weather_service::ENV_KEY).ok().filter(|k| !k.is_empty());
+            app.manage(services::weather_service::WeatherKeyState(Mutex::new(seeded_key)));
+
             // 系统托盘常驻
             tray::setup_tray(app)?;
 
@@ -89,6 +93,10 @@ pub fn run() {
             commands::backup_cmd::list_backups,
             commands::backup_cmd::restore_backup,
             commands::backup_cmd::delete_backup,
+            commands::weather_cmd::get_weather_config,
+            commands::weather_cmd::update_weather_config,
+            commands::weather_cmd::set_weather_api_key,
+            commands::weather_cmd::get_weather,
         ])
         .run(tauri::generate_context!())
         .expect("richeng 应用启动失败");
